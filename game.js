@@ -102,10 +102,16 @@ function draw(){
  speak(n);render();let ball=$('#orb');ball.className='';void ball.offsetWidth;ball.className='pop'
 }
 const btn=(id,name,style='',disabled=false)=>'<button id="'+id+'" class="'+style+'" '+(disabled?'disabled':'')+'>'+name+'</button>';
+const ticketLink='<a class="ticketLink" href="https://trunten.github.io/tv-bingo/card/" target="_blank" rel="noopener noreferrer"><img src="ticket-qr.png" alt="QR code for a bingo ticket"><span><b>Get a ticket</b>Scan or tap to play</span></a>';
+$('#join').innerHTML=ticketLink;
 function render(){
  let h=historyList,l=h.length,n=h[l-1],won=phase==='won',check=phase==='check';
  $('#status').innerHTML='<b>'+l+' / 90 called</b>'+(soundError?'Audio unavailable':won?'Winner!':check?'Check the ticket':!bag.length?'All called':opt.auto?(running?'Auto • '+opt.delay+'s':l?'Paused':'Auto • '+opt.delay+'s'):'Manual');
- $('#top').innerHTML=btn('music','♫ Music '+(opt.music?'on':'off'))+btn('settings','Settings');
+ const ready=!l&&!opening;
+ $('#join').hidden=!ready;
+ $('#call').hidden=ready;
+ $('#trail').hidden=ready;
+ $('#top').innerHTML=btn('tickets','Tickets')+btn('music','♫ Music '+(opt.music?'on':'off'))+btn('settings','Settings');
  $('#fox').style.backgroundPosition=opt.host?'right center':'left center';
  $('#num').textContent=n||'?';
  $('#call').textContent=won?'Bingo! Well done!':check?'Got a winner?':n?calls[n]:opening?'Eyes down, look in!':'Ready to play?';
@@ -114,6 +120,7 @@ function render(){
  $('footer').innerHTML=won?btn('new','Play again','gold'):check?btn('cancel','Keep playing')+btn('win','Confirm bingo!','pink'):
  btn('go',opening?(opt.auto?'Pause':'Eyes down…'):!l?'Start game':!bag.length?'All called':opt.auto?(running?'Pause':'Resume'):'Next number','gold',!bag.length)+btn('repeat','Repeat','',!l)+btn('claim','Bingo!','pink',!l)+btn('mode',opt.auto?'Auto • '+opt.delay+'s':'Manual');
  let box='';
+ if(panel==='tickets')box=ticketLink+btn('close','Done','gold');
  if(panel==='settings')box='<h2>Game settings</h2>'+btn('host','Caller • '+(opt.host?'Freddie (British male)':'Fifi (British female)'))+btn('auto','Play • '+(opt.auto?'Automatic':'Manual'))+btn('delay','After each call • '+opt.delay+' seconds')+btn('song','Music • '+(opt.music?'On':'Off'))+btn('tune','')+(l?btn('restart','New game'):'')+btn('close','Done','gold');
  if(panel==='restart'||panel==='exit')box='<h2>'+(panel==='exit'?'Exit Bingo Buddies?':'Start a new game?')+'</h2>'+(l&&!won?'This will end your round.':'')+btn('stay','Go back','gold')+btn('yes',panel==='exit'?'Exit':'New game');
  $('#shade').innerHTML=box?'<article>'+box+'</article>':'';
@@ -141,6 +148,7 @@ function action(id,step=1){
  case 'win':phase='won';focusId='new';speak(0);celebrate();break;
  case 'new':reset();break;
  case 'mode':case 'auto':pause();opt.auto=!opt.auto;if(!panel)focusId='go';break;
+ case 'tickets':pause();panel='tickets';focusId='close';break;
  case 'settings':pause();panel='settings';focusId='host';break;
  case 'music':case 'song':opt.music=!opt.music;break;
  case 'tune':cycleTune(step);break;
@@ -158,6 +166,8 @@ function celebrate(){
 }
 main.onclick=e=>{if(available().includes(e.target))action(e.target.id,e.target.id==="tune"&&e.offsetX<e.target.clientWidth*.25?-1:1)};
 onkeydown=e=>{
+ if(e.target.closest && e.target.closest('.ticketLink') && e.key==='Enter')return;
+ if(document.getElementById('splash')){e.preventDefault();dismissSplash();return}
  let k=e.keyCode;
  if(![13,32,37,38,39,40,8,27,10009].includes(k))return;
  e.preventDefault();
@@ -174,3 +184,12 @@ onkeydown=e=>{
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();stopVoice();render()}music()});
 reset()
+
+function dismissSplash(){
+ const splash=document.getElementById('splash');
+ if(!splash||splash.classList.contains('fade'))return;
+ splash.classList.add('fade');
+ setTimeout(()=>splash.remove(),320)
+}
+$('#splash').onclick=dismissSplash;
+setTimeout(dismissSplash,Math.max(0,2000-(performance.now()-splashStart)));

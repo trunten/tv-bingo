@@ -1,13 +1,13 @@
 {
-  "version": "1.5.2",
-  "file": "Bingo_Buddies_1.5.2.wgt",
+  "version": "1.6.0",
+  "file": "Bingo_Buddies_1.6.0.wgt",
   "notes": [
-    "Music and automatic calling are on by default for new players. Saved settings are unchanged."
+    "New splash screen and QR code for random, tappable 90-ball tickets. Open Tickets for a larger code."
   ],
   "store": {
-    "size": 9600700,
-    "sha256": "3a302db894c5063d1be1b36e108509df260688d50858e8ebc0b4d3346da3d939",
+    "size": 9799306,
+    "sha256": "25b35fb2334b1b35f925cbc25c5f08929b40e8cbea1c173c4b1860afa726e7ee",
     "required": "8.0",
-    "published": "2026-12-30T08:09:04Z"
+    "published": "2026-12-30T10:18:01Z"
   }
 }

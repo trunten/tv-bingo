@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My ticket • Bingo Buddies</title>
+<meta name="theme-color" content="#301065">
+<link rel="icon" href="../icon.png">
+<meta property="og:title" content="Get your Bingo Buddies ticket">
+<meta property="og:description" content="Grab a random 90-ball ticket and tap the numbers as Fifi and Freddie call them.">
+<meta property="og:image" content="https://trunten.github.io/tv-bingo/bingo-buddies.jpg">
+<meta property="og:url" content="https://trunten.github.io/tv-bingo/card/">
+<style>
+@font-face{font-family:Round;src:url(../Nunito_700Bold.ttf);font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;color:white;font:18px Round,system-ui,sans-serif;background:#2a0d60 radial-gradient(ellipse at 50% 18%,#9637ce,#522098 50%,#240b54) fixed;text-align:center;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding: max(16px,env(safe-area-inset-top)) 0 max(16px,env(safe-area-inset-bottom))}
+#stars{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+#stars span{position:absolute}
+main{width:min(96vw,860px)}
+header{display:flex;gap:1vw;align-items:center;justify-content:center;margin:0 auto clamp(18px,4vh,42px)}
+.fox{width:min(25vw,155px);aspect-ratio:1;background:url(../fox.png) left center /200% 100%;transform:rotate(-8deg)}
+.fox:last-child{background-position:right center;transform:rotate(8deg)}
+h1{font:italic 900 min(11.8vw,77px)/.92 Round,system-ui;color:#ffdf47;margin:0;letter-spacing:-.05em;transform:rotate(-4deg);-webkit-text-stroke:.024em;text-shadow:0 .065em #bc581a,0 .13em #250c51}
+h1 span{display:block;color:white;text-shadow:0 .065em #9967db,0 .13em #250c51}
+section{position:relative;background:#ffda42;color:#37135f;border:3px solid #fff09c;border-radius:23px;box-shadow:0 7px #e48923,0 15px 23px #1f064880}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 4%;font-size:clamp(16px,4.8vw,24px)}
+h2{font:inherit;margin:0}
+#count{background:#37135f;color:#fff;border-radius:40px;padding:4px 14px;font-size:.85em}
+#grid{display:grid;grid-template-columns:repeat(9,1fr);gap:clamp(2px,.6vw,5px);padding:clamp(5px,1.25vw,12px);background:#34146a;margin:0 1%;border-radius:13px}
+button{cursor:pointer;font:inherit;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent;border:0}
+button:focus-visible{outline:3px solid #ff62b4;outline-offset:1px}
+#grid>*{display:grid;place-items:center;height:clamp(52px,14vw,96px);border-radius:clamp(5px,1.5vw,14px);background:#502488;color:#7547b2}
+#grid button{padding:0;position:relative;background:#fffdf8;color:#34145e;font-size:clamp(18px,5.65vw,48px);-webkit-text-stroke:.034em;box-shadow:inset 0 -4px #e0cff4}
+#grid button[aria-pressed=true]{background:#54f2cd;color:#132959;box-shadow:inset 0 -4px #00ae99}
+#grid button[aria-pressed=true]:after{content:'✓';position:absolute;right:5%;top:1%;font:900 clamp(11px,2.7vw,20px)/1 system-ui;color:#005648}
+#status{min-height:2.6em;display:grid;place-items:center;margin:0;font-size:clamp(16px,4.3vw,23px)}
+.hint{font-size:clamp(14px,3.9vw,19px);margin:28px 0 20px;color:#f1eaff}
+.controls{display:flex;justify-content:center;gap:12px}
+.controls button{background:#49218c;color:#fff;border:2px solid #ae7bfa;box-shadow:0 5px #240c59;border-radius:32px;padding:11px 21px;font-size:clamp(15px,4vw,19px)}
+.controls button:disabled{opacity:.55;cursor:default}
+.controls button:last-child{background:#d91d79;border-color:#ff92c8;box-shadow:0 5px #870953}
+button:active:not(:disabled){transform:translateY(2px)}
+dialog{background:#36116b;color:white;padding:22px;border:3px solid #b882fa;border-radius:24px;max-width:94vw}
+dialog::backdrop{background:#140635cc}dialog p{margin:0 0 20px}
+@media(min-height:521px) and (orientation:landscape){header{margin-bottom:14px}.fox{width:min(17vh,145px)}h1{font-size:min(8vh,72px)}#grid>*{height:min(11vh,96px)}.hint{margin:20px 0 12px}}
+@media(max-height:520px) and (orientation:landscape){
+body{padding:6px 0 12px}main{width:min(92vw,145vh)}header{margin-bottom:8px}.fox{width:12vh}h1{font-size:8vh}h1 span{display:inline;margin-left:.15em}
+#grid>*{height:14vh}#grid button{font-size:7vh}#grid{padding:4px;gap:3px}
+.top{font-size:4.5vh;padding:3px 4%}#status{min-height:1.6em;font-size:4vh}
+.hint{margin:11px 0 4px;font-size:3.6vh}.controls button{font-size:4vh;padding:1vh 16px}}
+</style>
+</head>
+<body>
+<div id="stars" aria-hidden="true"></div>
+<main>
+<header><div class="fox"></div><h1>Bingo <span>Buddies</span></h1><div class="fox"></div></header>
+<section aria-label="90-ball bingo ticket">
+<div class="top"><h2>My ticket</h2><span id="count"></span></div>
+<div id="grid"></div>
+<p id="status" role="status"></p>
+</section>
+<p class="hint">Tap a number to mark it. Tap again to undo.</p>
+<div class="controls"><button id="clear">Clear marks</button><button id="new">New ticket</button></div>
+</main>
+<dialog><form method="dialog"><p id="question"></p><div class="controls"><button value="keep" autofocus>Cancel</button><button id="yes" value="yes">Confirm</button></div></form></dialog>
+<script>
+function shuffle(a){
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
+function ticket(){
+ // Give each column a place, then fill each row to five distinct columns.
+ const rows=[[],[],[]];
+ shuffle([0,1,2,3,4,5,6,7,8]).forEach((c,i)=>rows[i%3].push(c));
+ const grid=Array(27).fill(0);
+ rows.forEach((row,r)=>{
+  const extras=shuffle([0,1,2,3,4,5,6,7,8].filter(c=>!row.includes(c)));
+  for(const c of row.concat(extras.slice(0,2)))grid[r*9+c]=1;
+ });
+ for(let c=0;c<9;c++){
+  const start=c===0?1:10*c,end=c===8?90:10*c+9;
+  const slots=[c,c+9,c+18].filter(i=>grid[i]);
+  const values=shuffle(Array.from({length:end-start+1},(_,i)=>start+i)).slice(0,slots.length).sort((a,b)=>a-b);
+  slots.forEach((i,j)=>grid[i]=values[j]);
+ }
+ return grid;
+}
+const $=s=>document.querySelector(s),key='bingo-buddies-ticket-1';
+let numbers,marks;
+try{
+ const saved=JSON.parse(sessionStorage.getItem(key));
+ if(saved && saved.numbers.length===27 && saved.numbers.every(n=>Number.isInteger(n)&&n>=0&&n<=90)){
+  numbers=saved.numbers;marks=new Set(saved.marks);
+ }
+}catch{}
+if(!numbers||!marks){numbers=ticket();marks=new Set()}
+function update(){
+ for(const cell of document.querySelectorAll('#grid button'))cell.setAttribute('aria-pressed',marks.has(+cell.textContent));
+ const lines=[0,9,18].filter(i=>numbers.slice(i,i+9).every(n=>!n||marks.has(n))).length;
+ $('#count').textContent=marks.size+' / 15 marked';
+ $('#status').textContent=['★  Eyes down!  ★','★  One line!  ★','★  Two lines!  ★','★  Full house!  ★'][lines];
+ $('#clear').disabled=!marks.size;
+ try{sessionStorage.setItem(key,JSON.stringify({numbers,marks:[...marks]}))}catch{}
+}
+function draw(){
+ $('#grid').innerHTML=numbers.map(n=>n?'<button>'+n+'</button>':'<span aria-hidden="true">✦</span>').join('');
+ update();
+}
+$('#grid').onclick=e=>{
+ if(e.target.tagName!=='BUTTON')return;
+ const n=+e.target.textContent;
+ if(marks.has(n))marks.delete(n);else marks.add(n);
+ update();
+};
+function change(fresh){
+ const apply=()=>{if(fresh)numbers=ticket();marks.clear();draw()};
+ if(!marks.size)return apply();
+ const dialog=$('dialog');
+ $('#question').textContent=fresh?'Replace this ticket and lose your marks?':'Clear all marks on this ticket?';
+ $('#yes').textContent=fresh?'New ticket':'Clear marks';
+ if(!dialog.showModal){if(confirm($('#question').textContent))apply();return}
+ dialog.returnValue='';
+ dialog.onclose=()=>{if(dialog.returnValue==='yes')apply()};
+ dialog.showModal();
+}
+$('#clear').onclick=()=>change(false);
+$('#new').onclick=()=>change(true);
+for(let i=0;i<52;i++){
+ const star=document.createElement('span');
+ star.textContent=i%3?'•':'✦';
+ star.style.cssText='left:'+((i*37)%100)+'%;top:'+((i*61)%99)+'%;color:'+(i%2?'#ffdf65':'#ffabe8')+';opacity:.45;font-size:'+(9+i%5*3)+'px';
+ $('#stars').append(star);
+}
+draw();
+</script>
+</body></html>

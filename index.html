@@ -19,6 +19,7 @@
 <meta name="twitter:image" content="https://trunten.github.io/tv-bingo/bingo-buddies.jpg">
 <meta name="twitter:image:alt" content="Fifi and Freddie, two foxes holding microphones, beside the Bingo Buddies logo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" as="image" href="bingo-buddies.jpg">
 <style>
 @font-face{font-family:Round;src:url(Nunito_700Bold.ttf)}
 *{box-sizing:border-box;user-select:none}
@@ -62,8 +63,25 @@ i{position:absolute;color:#ffea74;font-style:normal;pointer-events:none}
 #tune{white-space:pre;color:#ffe562;background:#311565}
 article{padding:28px 58px;min-width:760px}
 article button{margin:23px auto!important;padding:11px 28px}
+
+#splash{position:fixed;inset:0;background:#280955;z-index:10;display:grid;place-items:center;transition:opacity .3s}
+#splash img{width:100%;height:100%;position:absolute;object-fit:contain}
+#splash.fade{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#splash{transition:none}}
+#top button{padding:13px 24px}
+#tickets{color:#68ffe1}
+#join{position:absolute;top:487px;left:18px;width:584px;height:245px;border:4px solid #b37df4;border-radius:36px;background:#311569;box-shadow:0 9px #260954;display:flex;align-items:center;justify-content:space-evenly}
+#join[hidden]{display:none}
+.ticketLink{color:white;text-decoration:none;display:flex;align-items:center;justify-content:space-evenly;width:100%;font-size:28px}
+.ticketLink b{display:block;font-size:41px;color:#ffe55b;margin-bottom:7px}
+.ticketLink img{width:216px;height:216px;border-radius:14px;display:block}
+article .ticketLink{flex-direction:column;gap:12px}
+article .ticketLink img{width:504px;height:504px}
+article .ticketLink span{font-size:31px}
 </style>
+<div id="splash" aria-hidden="true"><img src="bingo-buddies.jpg" alt="" fetchpriority="high"></div>
+<script>const splashStart=performance.now()</script>
 <main><div id="stars"></div><header><h1>Bingo <span>Buddies</span></h1><div id="status"></div><nav id="top"></nav></header>
-<aside><div id="fox"></div><div id="orb"><b id="num">?</b></div><div id="call"></div><div id="trail">Previous calls<div id="recent"></div></div></aside>
+<aside><div id="fox"></div><div id="orb"><b id="num">?</b></div><div id="call"></div><div id="trail">Previous calls<div id="recent"></div></div><div id="join"></div></aside>
 <div id="board"></div><footer></footer><div id="shade"></div></main>
-<script src="clips.js?v=1.2.1"></script><script src="intro.js?v=1.5.1"></script><script src="calls.js"></script><script src="playlist.js?v=1.4.0"></script><script src="game.js?v=1.5.2"></script></html>
+<script src="clips.js?v=1.2.1"></script><script src="intro.js?v=1.5.1"></script><script src="calls.js"></script><script src="playlist.js?v=1.4.0"></script><script src="game.js?v=1.6.0"></script></html>
