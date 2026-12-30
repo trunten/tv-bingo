@@ -18,7 +18,10 @@
 <style>
 @font-face{font-family:Round;src:url(../Nunito_700Bold.ttf);font-display:swap}
 *{box-sizing:border-box}
-body{margin:0;color:white;font:18px Round,system-ui,sans-serif;background:#2a0d60 radial-gradient(ellipse at 50% 18%,#9637ce,#522098 50%,#240b54) fixed;text-align:center;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding: max(16px,env(safe-area-inset-top)) 0 max(16px,env(safe-area-inset-bottom))}
+body{margin:0;color:white;font:18px Round,system-ui,sans-serif;background:#2a0d60 radial-gradient(ellipse at 50% 18%,#9637ce,#522098 50%,#240b54) fixed;text-align:center}
+:root{--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
+#screen{position:fixed;inset:var(--t) var(--r) var(--b) var(--l);display:flex;align-items:center;justify-content:center;overflow:hidden}
+main{flex:none}
 #stars{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
 #stars span{position:absolute}
 main{width:min(96vw,860px)}
@@ -47,9 +50,9 @@ button:focus-visible{outline:3px solid #ff62b4;outline-offset:1px}
 button:active:not(:disabled){transform:translateY(2px)}
 dialog{background:#36116b;color:white;padding:22px;border:3px solid #b882fa;border-radius:24px;max-width:94vw}
 dialog::backdrop{background:#140635cc}dialog p{margin:0 0 20px}
-@media(min-height:521px) and (orientation:landscape){header{margin-bottom:14px}.fox{width:min(17vh,145px)}h1{font-size:min(8vh,72px)}#grid>*{height:min(11vh,96px)}.hint{margin:20px 0 12px}}
-@media(max-height:520px) and (orientation:landscape){
-body{padding:6px 0 12px}main{width:min(92vw,145vh)}header{margin-bottom:8px}.fox{width:12vh}h1{font-size:8vh}h1 span{display:inline;margin-left:.15em}
+@media(min-height:661px) and (orientation:landscape){header{margin-bottom:14px}.fox{width:min(17vh,145px)}h1{font-size:min(8vh,72px)}#grid>*{height:min(11vh,96px)}.hint{margin:20px 0 12px}}
+@media(max-height:660px) and (orientation:landscape){
+main{width:min(92vw,145vh)}header{margin-bottom:8px}.fox{width:12vh}h1{font-size:8vh}h1 span{display:inline;margin-left:.15em}
 #grid>*{height:14vh}#grid button{font-size:7vh}#grid{padding:4px;gap:3px}
 .top{font-size:4.5vh;padding:3px 4%}#status{min-height:1.6em;font-size:4vh}
 .hint{margin:11px 0 4px;font-size:3.6vh}.controls button{font-size:4vh;padding:1vh 16px}}
@@ -57,7 +60,7 @@ body{padding:6px 0 12px}main{width:min(92vw,145vh)}header{margin-bottom:8px}.fox
 </head>
 <body>
 <div id="stars" aria-hidden="true"></div>
-<main>
+<div id="screen"><main>
 <header><div class="fox"></div><h1>Bingo <span>Buddies</span></h1><div class="fox"></div></header>
 <section aria-label="90-ball bingo ticket">
 <div class="top"><h2>My ticket</h2><span id="count"></span></div>
@@ -66,7 +69,7 @@ body{padding:6px 0 12px}main{width:min(92vw,145vh)}header{margin-bottom:8px}.fox
 </section>
 <p class="hint">Tap a number to mark it. Tap again to undo.</p>
 <div class="controls"><button id="clear">Clear marks</button><button id="new">New ticket</button></div>
-</main>
+</main></div>
 <dialog><form method="dialog"><p id="question"></p><div class="controls"><button value="keep" autofocus>Cancel</button><button id="yes" value="yes">Confirm</button></div></form></dialog>
 <script>
 function shuffle(a){
@@ -140,5 +143,32 @@ for(let i=0;i<52;i++){
  $('#stars').append(star);
 }
 draw();
+// Measure only the layout boxes. Scaling never redraws the ticket or changes marks.
+(function(){
+ const frame=$('#screen'), card=$('main');
+ let raf,timer;
+ function fit(){
+  const w=frame.clientWidth, h=frame.clientHeight;
+  if(!w||!h)return;
+  const scale=Math.min(1,(w-8)/card.offsetWidth,(h-20)/card.offsetHeight);
+  card.style.transform='scale('+Math.max(0,scale)+')';
+ }
+ function settle(){
+  cancelAnimationFrame(raf);
+  clearTimeout(timer);
+  raf=requestAnimationFrame(fit);
+  timer=setTimeout(fit,500);
+ }
+ if(window.ResizeObserver){
+  const observer=new ResizeObserver(fit);
+  observer.observe(frame);
+  observer.observe(card);
+ }
+ for(const event of ['resize','orientationchange','pageshow'])window.addEventListener(event,settle);
+ if(window.visualViewport)window.visualViewport.addEventListener('resize',settle);
+ document.addEventListener('visibilitychange',settle);
+ fit();
+ settle();
+})();
 </script>
 </body></html>
