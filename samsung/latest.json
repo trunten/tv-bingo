@@ -1,13 +1,13 @@
 {
-  "version": "1.4.0",
-  "file": "Bingo_Buddies_1.4.0.wgt",
+  "version": "1.5.0",
+  "file": "Bingo_Buddies_1.5.0.wgt",
   "notes": [
-    "Four new offline music loops by PlayOnLoop.com. Choose from six volume-matched tracks in Settings."
+    "Freddie and Fifi open each game with \u201cAll right, everyone! Eyes down, look in!\u201d before the first number."
   ],
   "store": {
-    "size": 9522860,
-    "sha256": "1ad4b21e5088cb79046213c41960fc87bf76a3600f4a9028434e00f0e4da60ae",
+    "size": 9588060,
+    "sha256": "f18018d8653a459a4d3ac0a4e816ad4dcd7d8b41de64174473aa58bc9ba52167",
     "required": "8.0",
-    "published": "2026-12-30T04:52:24Z"
+    "published": "2026-12-30T07:42:13Z"
   }
 }

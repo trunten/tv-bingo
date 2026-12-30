@@ -57,19 +57,36 @@ function music(){
   activeTune=null;opt.music=false;music();render()
  })
 }
+let opening=false,openingTimer;
 function stopVoice(){
+ clearTimeout(openingTimer);opening=false;
  token++;if(voice){voice.onended=null;voice.stop();voice=null}
  busy=false;$('#fox').className='';music()
 }
 function speak(n){
- stopVoice();let id=token;busy=true;music();$('#fox').className='talk';
- function done(){if(token!==id)return;busy=false;voice=null;$('#fox').className='';music();render();schedule()}
+ stopVoice();opening=n==='intro';let id=token;busy=true;music();$('#fox').className='talk';
+ function done(){
+  if(token!==id)return;
+  voice=null;$('#fox').className='';
+  if(opening){
+   // Keep the music low and the first ball hidden during the beat after the welcome.
+   openingTimer=setTimeout(()=>{
+    if(token!==id)return;
+    opening=false;busy=false;draw()
+   },soundError?0:420);
+   return
+  }
+  busy=false;music();render();schedule()
+ }
  Promise.resolve().then(()=>decode(opt.host+'-'+n)).then(b=>{
  if(id!==token)return;
  voice=ctx.createBufferSource();voice.buffer=b;voice.connect(ctx.destination);voice.onended=done;voice.start()
  }).catch(()=>{soundError=true;done()})
 }
-function pause(){clearTimeout(timer);running=false}
+function pause(){
+ clearTimeout(timer);running=false;
+ if(opening)stopVoice()
+}
 function schedule(){
  clearTimeout(timer);
  if(running&&!busy&&bag.length&&phase==='play'&&!panel)timer=setTimeout(draw,opt.delay*1000)
@@ -91,11 +108,11 @@ function render(){
  $('#top').innerHTML=btn('music','♫ Music '+(opt.music?'on':'off'))+btn('settings','Settings');
  $('#fox').style.backgroundPosition=opt.host?'right center':'left center';
  $('#num').textContent=n||'?';
- $('#call').textContent=won?'Bingo! Well done!':check?'Got a winner?':n?calls[n]:'Ready to play?';
+ $('#call').textContent=won?'Bingo! Well done!':check?'Got a winner?':n?calls[n]:opening?'Eyes down, look in!':'Ready to play?';
  $('#recent').innerHTML=Array.from({length:5},(_,i)=>'<div class="'+(h[l-2-i]?'old':'')+'">'+(h[l-2-i]||'')+'</div>').join('');
  Array.from($('#board').children).forEach((el,i)=>el.className=i+1===n?'last':h.includes(i+1)?'hit':'');
  $('footer').innerHTML=won?btn('new','Play again','gold'):check?btn('cancel','Keep playing')+btn('win','Confirm bingo!','pink'):
- btn('go',!l?'Start game':!bag.length?'All called':opt.auto?(running?'Pause':'Resume'):'Next number','gold',!bag.length)+btn('repeat','Repeat','',!l)+btn('claim','Bingo!','pink',!l)+btn('mode',opt.auto?'Auto • '+opt.delay+'s':'Manual');
+ btn('go',opening?(opt.auto?'Pause':'Eyes down…'):!l?'Start game':!bag.length?'All called':opt.auto?(running?'Pause':'Resume'):'Next number','gold',!bag.length)+btn('repeat','Repeat','',!l)+btn('claim','Bingo!','pink',!l)+btn('mode',opt.auto?'Auto • '+opt.delay+'s':'Manual');
  let box='';
  if(panel==='settings')box='<h2>Game settings</h2>'+btn('host','Caller • '+(opt.host?'Freddie (British male)':'Fifi (British female)'))+btn('auto','Play • '+(opt.auto?'Automatic':'Manual'))+btn('delay','After each call • '+opt.delay+' seconds')+btn('song','Music • '+(opt.music?'On':'Off'))+btn('tune','')+(l?btn('restart','New game'):'')+btn('close','Done','gold');
  if(panel==='restart'||panel==='exit')box='<h2>'+(panel==='exit'?'Exit Bingo Buddies?':'Start a new game?')+'</h2>'+(l&&!won?'This will end your round.':'')+btn('stay','Go back','gold')+btn('yes',panel==='exit'?'Exit':'New game');
@@ -114,7 +131,9 @@ function action(id,step=1){
  init();focusId=id;
  switch(id){
  case 'go':
- if(opt.auto){if(running)pause();else{running=true;if(!historyList.length)draw();else schedule()}}
+ if(opening){if(opt.auto)pause();break}
+ if(!historyList.length&&!busy){running=opt.auto;speak('intro')}
+ else if(opt.auto){if(running)pause();else{running=true;schedule()}}
  else if(!busy)draw();break;
  case 'repeat':clearTimeout(timer);speak(historyList[historyList.length-1]);if(bag.length)focusId='go';break;
  case 'claim':pause();stopVoice();phase='check';focusId='cancel';break;
