@@ -1,6 +1,31 @@
 const $=s=>document.querySelector(s), main=$('main');
-onresize=()=>{let z=Math.min(innerWidth/1920,innerHeight/1080);main.style.transform='translate('+((innerWidth-1920*z)/2)+'px,'+((innerHeight-1080*z)/2)+'px) scale('+z+')'};
-onresize();
+// Keep the unscaled 1920x1080 board inside a clipped, safe-area-sized frame.
+// iOS can send resize before the standalone window finishes rotating.
+(function () {
+ const stage = $('#stage');
+ let frame, retry;
+ function fit() {
+  const width = stage ? stage.clientWidth : innerWidth;
+  const height = stage ? stage.clientHeight : innerHeight;
+  if (!width || !height) return;
+  const scale = Math.min(width / 1920, height / 1080);
+  const center = stage ? 'translate(-50%, -50%)' :
+   'translate(' + (width - 1920 * scale) / 2 + 'px,' + (height - 1080 * scale) / 2 + 'px)';
+  main.style.transform = center + ' scale(' + scale + ')';
+ }
+ function settle() {
+  cancelAnimationFrame(frame);
+  clearTimeout(retry);
+  frame = requestAnimationFrame(fit);
+  retry = setTimeout(fit, 500);
+ }
+ if (stage && window.ResizeObserver) new ResizeObserver(fit).observe(stage);
+ for (const event of ['resize', 'orientationchange', 'pageshow']) window.addEventListener(event, settle);
+ if (window.visualViewport) window.visualViewport.addEventListener('resize', settle);
+ document.addEventListener('visibilitychange', settle);
+ fit();
+ settle();
+})();
 for(let i=0;i<56;i++)$('#stars').innerHTML+='<i style="opacity:.55;left:'+((i*269)%1920)+'px;top:'+(150+i*193%769)+'px;font-size:'+(12+i%5*9)+'px">'+(i%3?'✦':'•')+'</i>';
 for(let n=1;n<=90;n++)$('#board').innerHTML+='<div>'+n+'</div>';
 let opt={host:0,auto:true,delay:4,music:true,tune:playlist[0].id};
