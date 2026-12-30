@@ -6,7 +6,7 @@
 
 Refresh your existing Trunten TV source in Apps2Samsung TV-Store. The short source is [k.signed](https://koma.trunten-atp.workers.dev/k.signed). The SHA-256 fingerprint of the public key in DER format is `9235bf34d5fb419ed37ed3c8706d132bb6110677fed18ed85efbde1702d55fb3`.
 
-For manual installation use the [unsigned Tizen 8 widget](https://raw.githubusercontent.com/trunten/tv-bingo/main/samsung/Bingo_Buddies_1.1.0.wgt). Keep the same author certificate for updates.
+For manual installation use the [unsigned Tizen 8 widget](https://raw.githubusercontent.com/trunten/tv-bingo/main/samsung/Bingo_Buddies_1.2.0.wgt). Keep the same author certificate for updates.
 
 ## Playing
 
@@ -16,6 +16,6 @@ Choose Bingo! to pause for a ticket check. Confirm to finish, or keep playing an
 
 ## Development
 
-GitHub Pages serves the root of main. The widget uses the same files. To package another build, update the version in config.xml and zip index.html, config.xml, icon.png, fox.png, Nunito_700Bold.ttf, OFL.txt, game.js, calls.js and clips.js at the root of the widget. Use a fresh filename and update samsung/latest.json with the new size, SHA-256 and UTC publication time. Keep both Tizen IDs unchanged. The catalogue is managed in trunten/lg-anime under samsung/store.mjs.
+GitHub Pages serves the root of main. The widget uses the same files. For a new build, bump the clips.js query version in index.html for Pages. In the TV copy use the plain clips.js filename. Update the version in config.xml and zip index.html, config.xml, icon.png, fox.png, Nunito_700Bold.ttf, OFL.txt, game.js, calls.js and clips.js at the root of the widget. Use a fresh filename and update samsung/latest.json with the new size, SHA-256 and UTC publication time. Keep both Tizen IDs unchanged. The catalogue is managed in trunten/lg-anime under samsung/store.mjs.
 
-Version 1.1.0 uses locally rendered British English speech from Kokoro-82M (Alice and George). The MP3 calls, win announcements and music are embedded in clips.js. Nunito is distributed under the SIL Open Font License in OFL.txt.
+Version 1.2.0 uses locally rendered British English speech from Kokoro-82M (Alice for Fifi, a processed blend of Alice and Puck for Freddie). The MP3 calls, win announcements and music are embedded in clips.js. Nunito is distributed under the SIL Open Font License in OFL.txt.
