@@ -1,13 +1,13 @@
 {
-  "version": "1.2.1",
-  "file": "Bingo_Buddies_1.2.1.wgt",
+  "version": "1.3.0",
+  "file": "Bingo_Buddies_1.3.0.wgt",
   "notes": [
-    "New looping background music \u2013 Rainbow Puzzle by PlayOnLoop.com. All calls, music and artwork are included for offline play."
+    "Pick Rainbow Puzzle or Bingo Lounge in Settings. Your choice is saved locally. All calls, music and artwork are included for offline play."
   ],
   "store": {
-    "size": 5070493,
-    "sha256": "47aeae5858a4240752b8465f14d8cfd1bd5977d34558fb7db6138a000ae6e2a8",
+    "size": 5585775,
+    "sha256": "ee0e264fb3c9e9da288855c6aea0793fdb18c4db8475790ce3c2628e7477d03b",
     "required": "8.0",
-    "published": "2026-12-30T04:19:16Z"
+    "published": "2026-12-30T04:22:54Z"
   }
 }

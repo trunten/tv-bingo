@@ -6,7 +6,7 @@
 
 Refresh your existing Trunten TV source in Apps2Samsung TV-Store. The short source is [k.signed](https://koma.trunten-atp.workers.dev/k.signed). The SHA-256 fingerprint of the public key in DER format is `9235bf34d5fb419ed37ed3c8706d132bb6110677fed18ed85efbde1702d55fb3`.
 
-For manual installation use the [unsigned Tizen 8 widget](https://raw.githubusercontent.com/trunten/tv-bingo/main/samsung/Bingo_Buddies_1.2.1.wgt). Keep the same author certificate for updates.
+For manual installation use the [unsigned Tizen 8 widget](https://raw.githubusercontent.com/trunten/tv-bingo/main/samsung/Bingo_Buddies_1.3.0.wgt). Keep the same author certificate for updates.
 
 ## Playing
 
@@ -14,8 +14,19 @@ Use the arrows and OK, or click a control. Switch between Fifi and Freddie in Se
 
 Choose Bingo! to pause for a ticket check. Confirm to finish, or keep playing and resume. Back pauses automatic play or closes a menu. Settings are saved locally. A new round shuffles all 90 numbers.
 
+## Background music
+
+Open Settings and highlight the track below Music. Left and Right browse the playlist, and OK or a tap advances one track. Choosing a track turns on its preview and saves it for play. Music on the main screen toggles sound for the selected track without changing the selection. Both tracks loop offline and get quieter during calls.
+
+- Rainbow Puzzle by PlayOnLoop.com is the default.
+- Bingo Lounge is the original game tune.
+
+## Adding tracks
+
+Run `python3 add_track.py new-id "Track name" path/to/loop.wav` in the repository root with a loop-ready WAV or MP3. Match the existing music level of about −19 LUFS. Keep IDs stable across releases. The helper embeds audio in playlist.js for offline play. Rainbow Puzzle reuses the existing lounge key in clips.js. Include appropriate credits for new tracks.
+
 ## Development
 
-GitHub Pages serves the root of main. The widget uses the same files. For a new build, bump the clips.js query version in index.html for Pages. In the TV copy use the plain clips.js filename. Update the version in config.xml and zip index.html, config.xml, icon.png, fox.png, Nunito_700Bold.ttf, OFL.txt, game.js, calls.js and clips.js at the root of the widget. Use a fresh filename and update samsung/latest.json with the new size, SHA-256 and UTC publication time. Keep both Tizen IDs unchanged. The catalogue is managed in trunten/lg-anime under samsung/store.mjs.
+GitHub Pages serves the root of main. The widget uses the same files. For a new build, bump the query versions of changed scripts in index.html for Pages. Use plain script filenames in the TV copy. Update the version in config.xml and zip index.html, config.xml, icon.png, fox.png, Nunito_700Bold.ttf, OFL.txt, game.js, calls.js, playlist.js and clips.js at the root of the widget. Use a fresh filename and update samsung/latest.json with the new size, SHA-256 and UTC publication time. Keep both Tizen IDs unchanged. The catalogue is managed in trunten/lg-anime under samsung/store.mjs.
 
-Version 1.2.1 uses locally rendered British English speech from Kokoro-82M (Alice for Fifi, a processed blend of Alice and Puck for Freddie). The MP3 calls and win announcements are embedded in clips.js alongside the stereo WAV loop “Rainbow Puzzle” (short version) by [PlayOnLoop.com](https://www.playonloop.com/), attenuated by 8 dB for the mix. Nunito is distributed under the SIL Open Font License in OFL.txt.
+Version 1.3.0 uses locally rendered British English speech from Kokoro-82M (Alice for Fifi, a processed blend of Alice and Puck for Freddie). The MP3 calls and win announcements are embedded in clips.js alongside the stereo WAV loop “Rainbow Puzzle” (short version) by [PlayOnLoop.com](https://www.playonloop.com/), attenuated by 8 dB for the mix. Nunito is distributed under the SIL Open Font License in OFL.txt.

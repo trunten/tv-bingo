@@ -3,27 +3,59 @@ onresize=()=>{let z=Math.min(innerWidth/1920,innerHeight/1080);main.style.transf
 onresize();
 for(let i=0;i<56;i++)$('#stars').innerHTML+='<i style="opacity:.55;left:'+((i*269)%1920)+'px;top:'+(150+i*193%769)+'px;font-size:'+(12+i%5*9)+'px">'+(i%3?'✦':'•')+'</i>';
 for(let n=1;n<=90;n++)$('#board').innerHTML+='<div>'+n+'</div>';
-let opt={host:0,auto:false,delay:4,music:false};
+let opt={host:0,auto:false,delay:4,music:false,tune:playlist[0].id};
 try{Object.assign(opt,JSON.parse(localStorage.buddies))}catch(e){}
+if(!playlist.some(t=>t.id===opt.tune))opt.tune=playlist[0].id;
+function selectedTune(){return playlist.find(t=>t.id===opt.tune)}
+function cycleTune(step){
+ const index=playlist.indexOf(selectedTune());
+ opt.tune=playlist[(index+step+playlist.length)%playlist.length].id;
+ opt.music=true;
+}
 let historyList=[],bag=[],running=false,phase='play',panel='',focusId='go',timer,voice=null,busy=false,token=0;
-let ctx,gain,track,loading=false,soundError=false;
+let ctx,gain,track,activeTune=null,requestId=0,soundError=false;
 function init(){
  try{
  if(!ctx){ctx=new AudioContext();gain=ctx.createGain();gain.gain.value=0;gain.connect(ctx.destination)}
  ctx.resume();
  }catch(e){soundError=true}
 }
-function decode(key){
- const raw=atob(clips[key]),a=new Uint8Array(raw.length);
+function decode(key){return decodeAudio(clips[key])}
+function decodeAudio(encoded){
+ const raw=atob(encoded),a=new Uint8Array(raw.length);
  for(let i=0;i<a.length;i++)a[i]=raw.charCodeAt(i);
  return ctx.decodeAudioData(a.buffer)
 }
 function music(){
  if(!ctx)return;
  gain.gain.setTargetAtTime(opt.music&&!document.hidden?(busy ? .065 : .19):0,ctx.currentTime,.12);
- if(opt.music&&!track&&!loading){
- loading=true;decode('lounge').then(b=>{track=ctx.createBufferSource();track.buffer=b;track.loop=true;track.connect(gain);track.start()}).catch(()=>{soundError=true;loading=false;render()})
- }
+ const tune=selectedTune();
+ if(!opt.music||document.hidden||activeTune===tune.id)return;
+ activeTune=tune.id;
+ const id=++requestId;
+ Promise.resolve().then(()=>decodeAudio(tune.data||clips[tune.clip])).then(buffer=>{
+  if(id!==requestId)return;
+  const source=ctx.createBufferSource(),level=ctx.createGain(),now=ctx.currentTime;
+  source.buffer=buffer;
+  source.loop=true;
+  source.connect(level);
+  level.connect(gain);
+  source.level=level;
+  source.onended=()=>{source.disconnect();level.disconnect()};
+  level.gain.setValueAtTime(0,now);
+  level.gain.linearRampToValueAtTime(1,now+.14);
+  source.start();
+  if(track){
+   const old=track.level.gain;
+   old.cancelScheduledValues(now);
+   old.setTargetAtTime(0,now,.035);
+   track.stop(now+.18);
+  }
+  track=source;
+ }).catch(()=>{
+  if(id!==requestId)return;
+  activeTune=null;opt.music=false;music();render()
+ })
 }
 function stopVoice(){
  token++;if(voice){voice.onended=null;voice.stop();voice=null}
@@ -65,16 +97,20 @@ function render(){
  $('footer').innerHTML=won?btn('new','Play again','gold'):check?btn('cancel','Keep playing')+btn('win','Confirm bingo!','pink'):
  btn('go',!l?'Start game':!bag.length?'All called':opt.auto?(running?'Pause':'Resume'):'Next number','gold',!bag.length)+btn('repeat','Repeat','',!l)+btn('claim','Bingo!','pink',!l)+btn('mode',opt.auto?'Auto • '+opt.delay+'s':'Manual');
  let box='';
- if(panel==='settings')box='<h2>Game settings</h2>'+btn('host','Caller • '+(opt.host?'Freddie (British male)':'Fifi (British female)'))+btn('auto','Play • '+(opt.auto?'Automatic':'Manual'))+btn('delay','After each call • '+opt.delay+' seconds')+btn('song','Music • '+(opt.music?'On':'Off'))+(l?btn('restart','New game'):'')+btn('close','Done','gold');
+ if(panel==='settings')box='<h2>Game settings</h2>'+btn('host','Caller • '+(opt.host?'Freddie (British male)':'Fifi (British female)'))+btn('auto','Play • '+(opt.auto?'Automatic':'Manual'))+btn('delay','After each call • '+opt.delay+' seconds')+btn('song','Music • '+(opt.music?'On':'Off'))+btn('tune','')+(l?btn('restart','New game'):'')+btn('close','Done','gold');
  if(panel==='restart'||panel==='exit')box='<h2>'+(panel==='exit'?'Exit Bingo Buddies?':'Start a new game?')+'</h2>'+(l&&!won?'This will end your round.':'')+btn('stay','Go back','gold')+btn('yes',panel==='exit'?'Exit':'New game');
  $('#shade').innerHTML=box?'<article>'+box+'</article>':'';
+ if(panel==='settings'){
+  const index=playlist.indexOf(selectedTune());
+  $('#tune').textContent='‹   '+selectedTune().title+'   ·   '+(index+1)+' / '+playlist.length+'   ›';
+ }
  if(!available().some(b=>b.id===focusId))focusId=available()[0].id;
  highlight()
 }
 function available(){return Array.from(document.querySelectorAll((panel?'article ':'')+'button:enabled'))}
 function highlight(){document.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.id===focusId))}
 function closePanel(){panel='';focusId=phase==='won'?'new':phase==='check'?'cancel':bag.length?'go':'claim'}
-function action(id){
+function action(id,step=1){
  init();focusId=id;
  switch(id){
  case 'go':
@@ -88,6 +124,7 @@ function action(id){
  case 'mode':case 'auto':pause();opt.auto=!opt.auto;if(!panel)focusId='go';break;
  case 'settings':pause();panel='settings';focusId='host';break;
  case 'music':case 'song':opt.music=!opt.music;break;
+ case 'tune':cycleTune(step);break;
  case 'host':opt.host=1-opt.host;speak(historyList[historyList.length-1]||1);break;
  case 'delay':opt.delay=({2:4,4:6,6:8,8:2})[opt.delay];break;
  case 'restart':case 'exit':pause();panel=id;focusId='stay';break;
@@ -100,13 +137,14 @@ function action(id){
 function celebrate(){
  for(let i=0;i<70;i++){let el=document.createElement('i');el.className='rain';el.textContent=i%2?'★':'♦';el.style.cssText='left:'+Math.random()*100+'%;animation-delay:'+Math.random()+'s;color:'+['#ffde51','#74ffe2','#ff6cb9'][i%3];main.appendChild(el);setTimeout(()=>el.remove(),4000)}
 }
-main.onclick=e=>{if(available().includes(e.target))action(e.target.id)};
+main.onclick=e=>{if(available().includes(e.target))action(e.target.id,e.target.id==="tune"&&e.offsetX<e.target.clientWidth*.25?-1:1)};
 onkeydown=e=>{
  let k=e.keyCode;
  if(![13,32,37,38,39,40,8,27,10009].includes(k))return;
  e.preventDefault();
  if([8,27,10009].includes(k)){if(!e.repeat)action(panel?'close':phase==='check'?'cancel':running?'go':'exit');return}
  if(k===13||k===32){if(!e.repeat)action(focusId);return}
+ if(focusId==='tune'&&(k===37||k===39)){if(!e.repeat)action('tune',k===37?-1:1);return}
  let a=available(),current=document.getElementById(focusId);
  if(!panel){
  let row=current.parentNode;
