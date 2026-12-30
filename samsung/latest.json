@@ -1,13 +1,13 @@
 {
-  "version": "1.5.0",
-  "file": "Bingo_Buddies_1.5.0.wgt",
+  "version": "1.5.1",
+  "file": "Bingo_Buddies_1.5.1.wgt",
   "notes": [
-    "Freddie and Fifi open each game with \u201cAll right, everyone! Eyes down, look in!\u201d before the first number."
+    "Fifi now ends \u201clook in\u201d cleanly and pauses between \u201cBingo!\u201d and \u201cWell done!\u201d"
   ],
   "store": {
-    "size": 9588060,
-    "sha256": "f18018d8653a459a4d3ac0a4e816ad4dcd7d8b41de64174473aa58bc9ba52167",
+    "size": 9600700,
+    "sha256": "71d98280cfdc42a66e9a48c085693eb58bbd528c8d796d871af7cbfa68c30277",
     "required": "8.0",
-    "published": "2026-12-30T07:42:13Z"
+    "published": "2026-12-30T07:53:05Z"
   }
 }
