@@ -1,0 +1,13 @@
+{
+  "version": "1.1.0",
+  "file": "Bingo_Buddies_1.1.0.wgt",
+  "notes": [
+    "New British voices for Fifi and Freddie. All calls, music and artwork are included for offline play."
+  ],
+  "store": {
+    "size": 4468449,
+    "sha256": "94f1b0ce76cba6d8cb079e08121e9ff230f213700baa764912724ffb9f91057c",
+    "required": "8.0",
+    "published": "2026-12-30T03:26:38Z"
+  }
+}

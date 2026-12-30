@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Bingo Buddies</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Round;src:url(Nunito_700Bold.ttf)}
+*{box-sizing:border-box;user-select:none}
+body{margin:0;background:#210c57;color:white;font:30px Round;overflow:hidden}
+main{position:absolute;width:1920px;height:1080px;transform-origin:0 0;background:radial-gradient(ellipse at 22% 42%,#a14cdd,#5723aa 46%,#2c146c 96%);overflow:hidden}
+header,footer,#recent,#status,nav{display:flex;align-items:center}
+header{height:151px;margin:0 80px;justify-content:space-between}
+h1{margin:0;font:italic 900 76px Round;letter-spacing:-3px;transform:rotate(-3deg);color:#ffdf47;-webkit-text-stroke:3px currentColor;filter:drop-shadow(0 6px #ba4e29) drop-shadow(0 5px #331065)}
+h1 span{color:white}
+button{font:32px Round;color:white;background:#49218c;border:3px solid #9364dc;border-radius:32px;padding:13px 32px;box-shadow:0 7px #240c59;cursor:pointer;outline:none}
+button+button{margin-left:23px}
+button.sel{outline:6px solid white;outline-offset:6px;transform:translateY(-3px)}
+button:disabled{opacity:.42;cursor:default}
+#board{position:absolute;right:80px;top:162px;width:1110px;height:734px;padding:23px;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(9,1fr);gap:9px;background:#29125f;border:4px solid #9966de;border-radius:42px;box-shadow:0 10px #210951}
+#board div{display:grid;place-items:center;background:#452587;color:#dbcbff;border-radius:20px;font-size:42px;line-height:1;-webkit-text-stroke:1px}
+#board .hit{background:#56efd0;color:#152858;box-shadow:inset 0 -6px #0cbaac}
+#board .last{background:#ffe55b;color:#311361;box-shadow:inset 0 -6px #ffac21,0 0 0 4px white}
+#status{font-size:34px;gap:28px}#status b{color:#65ffda}
+aside{position:absolute;top:150px;left:70px;width:620px;height:750px;text-align:center}
+#fox{position:absolute;background:url(fox.png) left center/200% 100%;width:400px;height:400px;left:5px;top:15px;transform:rotate(-8deg)}
+#orb{width:328px;height:328px;position:absolute;top:125px;right:4px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 33% 18%,#fff9af,#ffde2b 31%,#ff9d00 70%,#ef6b10);box-shadow:inset 0 -10px #ca5314,0 16px 0 #44116f66;transform:rotate(6deg)}
+#orb b{display:grid;place-items:center;width:244px;height:244px;background:linear-gradient(white,#fff7df);box-shadow:0 -7px #e68b19;border-radius:50%;color:#351568;font-size:158px;letter-spacing:-6px;-webkit-text-stroke:5px}
+#call{position:absolute;top:477px;width:100%;font-size:51px;line-height:1.06;text-shadow:0 5px #551472;-webkit-text-stroke:1px}
+#trail{position:absolute;bottom:10px;width:100%;font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#ecdfff}
+#recent{justify-content:center;gap:18px;margin-top:11px}
+#recent div{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:#33167199;border:3px dashed #b67aed;font-size:43px;letter-spacing:0}
+#recent .old{background:#e8fffa;color:#321871;border:7px solid #41dcb7}
+footer{position:absolute;bottom:0;width:100%;height:145px;background:#230d57;justify-content:center;gap:12px}
+footer button{min-width:240px;font-size:37px}
+.gold{background:#ffdb47;color:#381554;border-color:#fff09b;box-shadow:0 7px #db8222}
+.pink{background:#e52c80;border-color:#ff83b9;box-shadow:0 7px #970e5c}
+#shade{position:absolute;inset:0;background:#170631bd;display:grid;place-items:center}
+#shade:empty{display:none}
+article{text-align:center;background:#3e197e;border-radius:52px;border:5px solid #ab77ef;padding:42px 60px;min-width:700px}
+article button{display:block;margin:26px auto!important;width:100%}
+h2{font-size:56px;color:#ffe562;margin:0 0 30px}
+i{position:absolute;color:#ffea74;font-style:normal;pointer-events:none}
+.pop{animation:pop .4s ease-out}@keyframes pop{0%{scale:.55}65%{scale:1.09}}
+.talk{animation:talk .38s infinite alternate}@keyframes talk{to{transform:rotate(-4deg) translateY(-10px)}}
+.rain{animation:fall 2.6s linear forwards;top:-60px}@keyframes fall{to{transform:translateY(1180px) rotate(540deg)}}
+</style>
+<main><div id="stars"></div><header><h1>Bingo <span>Buddies</span></h1><div id="status"></div><nav id="top"></nav></header>
+<aside><div id="fox"></div><div id="orb"><b id="num">?</b></div><div id="call"></div><div id="trail">Previous calls<div id="recent"></div></div></aside>
+<div id="board"></div><footer></footer><div id="shade"></div></main>
+<script src="clips.js"></script><script src="calls.js"></script><script src="game.js"></script></html>
