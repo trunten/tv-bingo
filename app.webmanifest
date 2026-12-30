@@ -1,0 +1,22 @@
+{
+  "name": "Bingo Buddies",
+  "short_name": "Bingo Buddies",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#210c57",
+  "theme_color": "#210c57",
+  "icons": [
+    {
+      "src": "fifi-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "fifi-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
