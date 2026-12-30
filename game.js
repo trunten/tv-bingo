@@ -3,7 +3,7 @@ onresize=()=>{let z=Math.min(innerWidth/1920,innerHeight/1080);main.style.transf
 onresize();
 for(let i=0;i<56;i++)$('#stars').innerHTML+='<i style="opacity:.55;left:'+((i*269)%1920)+'px;top:'+(150+i*193%769)+'px;font-size:'+(12+i%5*9)+'px">'+(i%3?'✦':'•')+'</i>';
 for(let n=1;n<=90;n++)$('#board').innerHTML+='<div>'+n+'</div>';
-let opt={host:0,auto:false,delay:4,music:false,tune:playlist[0].id};
+let opt={host:0,auto:true,delay:4,music:true,tune:playlist[0].id};
 try{Object.assign(opt,JSON.parse(localStorage.buddies))}catch(e){}
 if(!playlist.some(t=>t.id===opt.tune))opt.tune=playlist[0].id;
 function selectedTune(){return playlist.find(t=>t.id===opt.tune)}

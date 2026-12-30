@@ -1,13 +1,13 @@
 {
-  "version": "1.5.1",
-  "file": "Bingo_Buddies_1.5.1.wgt",
+  "version": "1.5.2",
+  "file": "Bingo_Buddies_1.5.2.wgt",
   "notes": [
-    "Fifi now ends \u201clook in\u201d cleanly and pauses between \u201cBingo!\u201d and \u201cWell done!\u201d"
+    "Music and automatic calling are on by default for new players. Saved settings are unchanged."
   ],
   "store": {
     "size": 9600700,
-    "sha256": "71d98280cfdc42a66e9a48c085693eb58bbd528c8d796d871af7cbfa68c30277",
+    "sha256": "3a302db894c5063d1be1b36e108509df260688d50858e8ebc0b4d3346da3d939",
     "required": "8.0",
-    "published": "2026-12-30T07:53:05Z"
+    "published": "2026-12-30T08:09:04Z"
   }
 }
